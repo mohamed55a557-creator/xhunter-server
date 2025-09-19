@@ -10,9 +10,9 @@ var victimList={};
 var deviceList={};
 var victimData={};
 var adminSocketId=null;
-const port = 8080;
+const port = process.env.PORT || 5000;
 
-server.listen(process.env.PORT || port, (err) => {  if (err) return;log("Server Started : " + port);});
+server.listen(port, '0.0.0.0', (err) => {  if (err) return;log("Server Started on 0.0.0.0:" + port);});
 app.get('/', (req, res) => res.send('Welcome to Xhunter Backend Server!!'))
 
 io.on('connection', (socket) => {
