@@ -6,14 +6,17 @@ const io = new Server(server, {
   maxHttpBufferSize: 1e8, // 1mb
 });
 
+const keepAlive = require("./keepalive.js");
+keepAlive();
+
 var victimList={};
 var deviceList={};
 var victimData={};
 var adminSocketId=null;
-const port = process.env.PORT || 5000;
+const port = 8080;
 
-server.listen(port, '0.0.0.0', (err) => {  if (err) return;log("Server Started on 0.0.0.0:" + port);});
-app.get('/', (req, res) => res.send('Welcome to Xhunter Backend Server!!'))
+server.listen(process.env.PORT || port, (err) => {  if (err) return;log("Server Started : " + port);});
+app.get('/', (req, res) => res.send('<h1 align="center">𝙎𝙚𝙧𝙫𝙚𝙧 𝙪𝙥𝙡𝙤𝙖𝙙𝙚𝙙 𝙨𝙪𝙘𝙘𝙚𝙨𝙨𝙛𝙪𝙡𝙡𝙮</h1> <br> <p style="font-size:16px; text-align:center; color:red;">App zip Link ➩ <a style="text-decoration: none;" href="https://www.mediafire.com/file/ojkx6cbfh1vb32n/Xhunter.zip/file">Download</a></p> <br><br> <p style="font-size:30px; text-align:center; color:red;">Password ➩ <a style="color:green; text-decoration: none;" href="https://youtube.com/@hackedtips">My YT Channel</a></p>'))
 
 io.on('connection', (socket) => {
     socket.on('adminJoin', ()=>{
